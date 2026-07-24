@@ -13,7 +13,9 @@
     --left:#3d6bb3; --right:#b3503d;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--page); color:var(--ink); line-height:1.5;}
+  body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--page); color:var(--ink); line-height:1.5; word-break:keep-all; overflow-wrap:break-word;}
+  .spell .sp{display:block;}
+  .spell .sp + .sp{margin-top:2px;}
   a{text-decoration:none; color:inherit;}
 
   header{background:var(--navy-900); color:#fff; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
@@ -134,6 +136,7 @@
   .ax .ttl{font-size:17px; font-weight:800;}
   .ax .pair{margin-left:auto; font-size:13px; font-weight:800; color:var(--red);}
   .ax .spell{font-size:14px; color:var(--ink-soft); margin-bottom:8px;}
+  .ax .spell .sp{display:block; margin-bottom:3px;}
   .ax .spell b{color:var(--navy-700); font-weight:800;}
   .ax .why{font-size:14.5px; color:var(--ink); line-height:1.65;}
   .ax .note{display:inline-block; margin-top:10px; font-size:12.5px; color:var(--red); background:rgba(194,91,147,.1); padding:4px 10px; border-radius:6px; font-weight:700;}
@@ -279,7 +282,7 @@
       <p class="lead">MBTI의 네 글자를 정치 성향의 네 축에 대응시켰습니다. 2·3·4축은 MBTI 원래 의미를 거의 그대로 옮겼고, 1축만 방향성을 빌려온 비유적 매칭입니다.</p>
       <div class="ax">
         <div class="top"><div class="no">1</div><div class="ttl">경제 · 누가 이끄나</div><div class="pair">국가주도 ↔ 시장자율</div></div>
-        <div class="spell"><b>E</b> = Extraversion (에너지가 밖·집단으로) &nbsp;/&nbsp; <b>I</b> = Introversion (에너지가 안·개인으로)</div>
+        <div class="spell"><span class="sp"><b>E</b> = Extraversion (에너지가 밖·집단으로)</span><span class="sp"><b>I</b> = Introversion (에너지가 안·개인으로)</span></div>
         <div class="why">밖·집단으로 향하는 Extraversion을 "집단(국가)이 나서서 이끈다"는 국가주도에, 개인·내부로 향하는 Introversion을 "개인과 시장이 알아서 한다"는 시장자율에 연결했습니다.</div>
         <div class="note">네 축 중 유일하게 방향성만 빌려온 비유적 매칭</div>
         <div class="spec">
@@ -293,7 +296,7 @@
       </div>
       <div class="ax">
         <div class="top"><div class="no">2</div><div class="ttl">변화 · 전통과 개혁</div><div class="pair">안정·전통 ↔ 개혁·이상</div></div>
-        <div class="spell"><b>S</b> = Sensing (지금·검증된 사실) &nbsp;/&nbsp; <b>N</b> = iNtuition (미래·가능성·이상)</div>
+        <div class="spell"><span class="sp"><b>S</b> = Sensing (지금·검증된 사실)</span><span class="sp"><b>N</b> = iNtuition (미래·가능성·이상)</span></div>
         <div class="why">검증된 현실을 신뢰하는 Sensing은 "오래된 전통을 지키자"는 안정지향에, 아직 오지 않은 가능성을 보는 iNtuition은 "판을 바꿔 더 나은 미래로"라는 개혁지향에 자연스럽게 대응됩니다.</div>
         <div class="spec">
           <div class="poles">
@@ -306,7 +309,7 @@
       </div>
       <div class="ax">
         <div class="top"><div class="no">3</div><div class="ttl">잣대 · 판단의 기준</div><div class="pair">원칙 ↔ 공감</div></div>
-        <div class="spell"><b>T</b> = Thinking (논리·객관·원칙) &nbsp;/&nbsp; <b>F</b> = Feeling (사람·가치·공감)</div>
+        <div class="spell"><span class="sp"><b>T</b> = Thinking (논리·객관·원칙)</span><span class="sp"><b>F</b> = Feeling (사람·가치·공감)</span></div>
         <div class="why">논리와 원칙으로 판단하는 Thinking은 "사정이 있어도 규칙은 규칙"인 원칙형에, 사람과 공감으로 판단하는 Feeling은 "약자와 사정을 먼저 배려"하는 공감형에 거의 1:1로 대응됩니다.</div>
         <div class="spec">
           <div class="poles">
@@ -319,7 +322,7 @@
       </div>
       <div class="ax">
         <div class="top"><div class="no">4</div><div class="ttl">권위 · 질서와 자유</div><div class="pair">질서 ↔ 자유</div></div>
-        <div class="spell"><b>J</b> = Judging (계획·질서·통제 선호) &nbsp;/&nbsp; <b>P</b> = Perceiving (개방·유연·자율 선호)</div>
+        <div class="spell"><span class="sp"><b>J</b> = Judging (계획·질서·통제 선호)</span><span class="sp"><b>P</b> = Perceiving (개방·유연·자율 선호)</span></div>
         <div class="why">정돈된 구조를 선호하는 Judging은 "기준과 질서가 분명한 나라"인 질서형에, 열린 상태를 선호하는 Perceiving은 "자유와 다양성이 넓은 나라"인 자유형에 대응됩니다.</div>
         <div class="spec">
           <div class="poles">
