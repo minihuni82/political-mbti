@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정치 MBTI · 40문항 정밀 성향 테스트</title>
+<style>
+  :root{
+    --navy-900:#2a1638; --navy-800:#3d2350; --navy-700:#5a3576;
+    --red:#c25b93; --red-soft:#dd82b0;
+    --page:#f3eef7; --card:#ffffff; --line:#e6dcee;
+    --ink:#332347; --ink-soft:#6b5b7f; --ink-mute:#9a8dac;
+    --left:#3d6bb3; --right:#b3503d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--page); color:var(--ink); line-height:1.5;}
+  a{text-decoration:none; color:inherit;}
+
+  header{background:var(--navy-900); color:#fff; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:800; font-size:22px; letter-spacing:-.5px;}
+  .brand .mark{width:40px; height:40px; border-radius:50%; background:var(--red); display:flex; align-items:center; justify-content:center; font-size:16px; color:#fff;}
+  .top-actions{display:flex; gap:10px;}
+  .top-actions a{padding:8px 16px; border-radius:8px; font-size:14px; font-weight:700; border:1px solid rgba(255,255,255,.35);}
+  .top-actions a.solid{background:#fff; color:var(--navy-900); border-color:#fff;}
+
+  .wrap{max-width:840px; margin:24px auto; padding:0 20px; display:flex; flex-direction:column; gap:22px;}
+
+  .main{display:flex; flex-direction:column; gap:22px;}
+  .hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-700)); color:#fff; border-radius:20px; padding:36px; display:grid; grid-template-columns:1fr 340px; gap:28px; align-items:center;}
+  .eyebrow{font-size:13px; letter-spacing:2px; color:#c9a9df; font-weight:700; margin-bottom:14px;}
+  .hero h1{font-size:38px; line-height:1.2; font-weight:800; letter-spacing:-1px; margin-bottom:22px;}
+  .hero .cta{display:flex; gap:12px; flex-wrap:wrap;}
+  .hero .cta a, .hero .cta button{padding:13px 22px; border-radius:10px; font-weight:800; font-size:15px; cursor:pointer; border:none; font-family:inherit;}
+  .hero .cta .p{background:#fff; color:var(--navy-900);}
+  .hero .cta .s{background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3);}
+  .hero-side{display:flex; flex-direction:column; gap:14px;}
+  .notice{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:16px 18px;}
+  .notice-t{font-size:12px; letter-spacing:1px; color:#c9a9df; font-weight:800; margin-bottom:8px;}
+  .notice-b{font-size:13.5px; color:#e3d6ee; line-height:1.6;}
+  .notice-b b{color:#fff; font-weight:800;}
+  .date{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:16px 18px; display:flex; align-items:center; gap:14px;}
+  .date .lbl{font-size:11px; letter-spacing:2px; color:#c9a9df; font-weight:800;}
+  .date .big{font-size:24px; font-weight:800; margin-top:2px;}
+  .date .yr{margin-left:auto; font-size:13px; color:#c9a9df;}
+  .promo{background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:20px; text-align:center;}
+  .promo .tag{display:inline-block; background:var(--red); color:#fff; font-size:12px; font-weight:800; padding:4px 10px; border-radius:6px; margin-bottom:10px;}
+  .promo h4{font-size:17px; font-weight:800; margin-bottom:6px;}
+  .promo p{font-size:13px; color:#d9c6e6; margin-bottom:14px;}
+  .promo button{background:#fff; color:var(--navy-900); border:none; padding:10px 18px; border-radius:9px; font-weight:800; font-size:14px; cursor:pointer;}
+
+  .qa-head .eb{font-size:12px; letter-spacing:2px; color:var(--ink-mute); font-weight:800;}
+  .qa-head h2{font-size:22px; font-weight:800; margin-top:4px;}
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .qcard{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; align-items:center; gap:14px;}
+  .qcard .ic{width:42px; height:42px; border-radius:11px; background:var(--navy-800); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; font-size:13px;}
+  .qcard h3{font-size:15px; font-weight:800;}
+
+  .test{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:32px; scroll-margin-top:20px;}
+  .test .center{text-align:center; max-width:520px; margin:0 auto;}
+  .test .kick{font-size:13px; color:var(--red); font-weight:800; margin-bottom:8px;}
+  .test h2{font-size:26px; font-weight:800; margin-bottom:10px;}
+  .test .sub{color:var(--ink-soft); font-size:15px; margin-bottom:22px; line-height:1.6;}
+  .startbtn{background:var(--navy-900); color:#fff; border:none; padding:14px 32px; border-radius:11px; font-weight:800; font-size:16px; cursor:pointer;}
+  .startbtn:disabled{opacity:.45; cursor:not-allowed;}
+
+  .progwrap{position:fixed; top:0; left:0; right:0; background:var(--card); padding:12px 20px; z-index:100; border-bottom:1px solid var(--line); box-shadow:0 2px 10px rgba(42,22,56,.08);}
+  .proginner{max-width:840px; margin:0 auto;}
+  .progtop{display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:var(--ink-soft); margin-bottom:8px;}
+  #qlist{padding-top:64px;}
+  .pbar{height:8px; background:var(--page); border-radius:99px; overflow:hidden;}
+  .pbar span{display:block; height:100%; width:0; background:var(--red); border-radius:99px; transition:width .25s;}
+
+  .qitem{padding:20px 0; border-bottom:1px solid var(--line); scroll-margin-top:80px;}
+  .qitem.miss{background:#fdf1f6; border-radius:12px; padding:20px 16px; border-bottom:1px solid var(--line);}
+  .qn{font-size:16.5px; font-weight:600; margin-bottom:14px; line-height:1.5;}
+  .qn b{color:var(--red); font-weight:800; margin-right:4px;}
+  .ends{display:flex; justify-content:space-between; max-width:360px; font-size:12px; color:var(--ink-mute); margin-bottom:9px;}
+  .dots{display:flex; justify-content:space-between; max-width:360px;}
+  .dot{border-radius:50%; border:2px solid var(--line); cursor:pointer; background:#fff; transition:transform .1s, background .12s, border-color .12s; flex:none;}
+  .dot:hover{border-color:var(--navy-700); transform:scale(1.1);}
+  .dot.sel{background:var(--red); border-color:var(--red);}
+
+  .submitwrap{text-align:center; padding-top:26px;}
+  .submit-note{font-size:13px; color:var(--ink-mute); margin-top:10px;}
+
+  .r-code{display:inline-block; background:var(--navy-900); color:#fff; font-size:24px; font-weight:800; letter-spacing:4px; padding:8px 22px; border-radius:10px; margin-bottom:12px;}
+  .r-title{font-size:28px; font-weight:800; margin:0 0 12px;}
+  .r-desc{color:var(--ink-soft); font-size:16px; margin-bottom:20px; line-height:1.6;}
+  .rdetail{max-width:460px; margin:0 auto 24px; text-align:left;}
+  .rmotto{font-size:14.5px; font-style:italic; color:var(--navy-700); text-align:center; margin-bottom:18px; padding:0 10px;}
+  .rblock{margin-bottom:14px;}
+  .rblock .rk{font-size:12px; font-weight:800; letter-spacing:1px; color:var(--red); margin-bottom:6px;}
+  .rblock ul{margin:0; padding-left:18px;}
+  .rblock li{font-size:13.5px; color:var(--ink); line-height:1.55; margin-bottom:4px;}
+  .ropp{font-size:13.5px; color:var(--ink);}
+  .block-lbl{text-align:left; max-width:460px; margin:0 auto 12px; font-size:13px; font-weight:800; letter-spacing:1px; color:var(--ink-mute);}
+  .axes{text-align:left; max-width:460px; margin:0 auto 28px;}
+  .axis{margin-bottom:16px;}
+  .axis .lab{display:flex; justify-content:space-between; font-size:13.5px; font-weight:700; margin-bottom:7px;}
+  .axis .on{color:var(--navy-700);} .axis .off{color:var(--ink-mute);}
+  .axis .neu{color:#7d8797; font-weight:800;}
+  .axis .track{height:12px; background:var(--page); border-radius:99px; position:relative; overflow:hidden;}
+  .axis .fill{position:absolute; left:0; top:0; height:100%; background:var(--navy-700); border-radius:99px;}
+  .axis .fill.neutral{background:#9aa4b2;}
+  .lr{max-width:460px; margin:0 auto 26px; text-align:left;}
+  .lr .lrlab{display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin-bottom:8px;}
+  .lr .lrlab .l{color:var(--left);} .lr .lrlab .r{color:var(--right);}
+  .lr .lrtrack{height:14px; border-radius:99px; position:relative; background:linear-gradient(90deg,var(--left),#e9e2f0 50%,var(--right));}
+  .lr .mark{position:absolute; top:-4px; width:8px; height:22px; background:var(--navy-900); border:2px solid #fff; border-radius:4px; transform:translateX(-50%);}
+  .lr .lrval{text-align:center; font-size:14px; font-weight:800; margin-top:10px; color:var(--navy-900);}
+  .disc{font-size:12.5px; color:var(--ink-mute); max-width:480px; margin:0 auto 22px; line-height:1.6;}
+  .hide{display:none;}
+
+  .capture{max-width:520px; margin:0 auto 22px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px 26px;}
+  .cap-brand{font-size:12px; letter-spacing:2px; color:var(--red); font-weight:800; margin-bottom:14px;}
+  .cap-foot{margin-top:22px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-mute); font-weight:700;}
+  .share-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;}
+  .btn2{background:#fff; color:var(--navy-900); border:2px solid var(--line); padding:13px 24px; border-radius:11px; font-weight:800; font-size:15px; cursor:pointer; transition:border-color .12s;}
+  .btn2:hover{border-color:var(--navy-700);}
+  .share-note{font-size:13px; color:var(--red); font-weight:700; min-height:18px; margin-bottom:14px;}
+  .qnote{display:none; max-width:520px; margin:0 auto 16px; font-size:13.5px; color:#8a3b28; background:#fbeee7; border:1px solid #eecfc0; border-radius:10px; padding:12px 16px; line-height:1.55; text-align:left;}
+  .img-out{max-width:520px; margin:0 auto 18px;}
+  .img-out .io-note{font-size:13px; color:var(--ink-soft); margin-bottom:10px; line-height:1.5;}
+  .img-out .io-img{width:100%; border:1px solid var(--line); border-radius:12px; display:block;}
+  .img-out .io-dl{display:inline-block; margin-top:12px; font-size:14px; font-weight:800; color:#fff; background:var(--navy-900); padding:11px 22px; border-radius:10px; text-decoration:none;}
+
+  .about{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:32px; scroll-margin-top:20px;}
+  .about .eb{font-size:12px; letter-spacing:2px; color:var(--red); font-weight:800;}
+  .about h2{font-size:24px; font-weight:800; margin:4px 0 8px;}
+  .about .lead{color:var(--ink-soft); font-size:15px; margin-bottom:24px; line-height:1.6;}
+  .ax{border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:14px;}
+  .ax .top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;}
+  .ax .no{width:30px; height:30px; border-radius:8px; background:var(--navy-800); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex-shrink:0;}
+  .ax .ttl{font-size:17px; font-weight:800;}
+  .ax .pair{margin-left:auto; font-size:13px; font-weight:800; color:var(--red);}
+  .ax .spell{font-size:14px; color:var(--ink-soft); margin-bottom:8px;}
+  .ax .spell b{color:var(--navy-700); font-weight:800;}
+  .ax .why{font-size:14.5px; color:var(--ink); line-height:1.65;}
+  .ax .note{display:inline-block; margin-top:10px; font-size:12.5px; color:var(--red); background:rgba(194,91,147,.1); padding:4px 10px; border-radius:6px; font-weight:700;}
+  .spec{margin-top:16px;}
+  .spec .poles{display:flex; align-items:stretch; gap:10px;}
+  .spec .pole{flex:1; border-radius:12px; padding:14px 14px 16px; text-align:center;}
+  .spec .pole.left{background:#efeef8; border:1px solid #d6d2ef;}
+  .spec .pole.right{background:#e3f3ec; border:1px solid #c3e6d7;}
+  .spec .pole .pt{font-size:15px; font-weight:800; margin-bottom:6px;}
+  .spec .pole.left .pt{color:#3c3489;} .spec .pole.right .pt{color:#0f6e56;}
+  .spec .pole .pd{font-size:12.5px; line-height:1.5; color:var(--ink-soft);}
+  .spec .vs{display:flex; align-items:center; color:var(--ink-mute); font-size:13px; font-weight:800; flex-shrink:0;}
+  .spec .line{margin-top:12px; display:flex; align-items:center; gap:10px;}
+  .spec .line .bar{flex:1; height:2px; background:linear-gradient(90deg,#534ab7,#c9c6de 50%,#0f6e56); border-radius:2px; position:relative;}
+  .spec .line .dot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+  .spec .line .dl{background:#534ab7;} .spec .line .dr{background:#0f6e56;}
+  .spec .line .cap{font-size:11.5px; color:var(--ink-mute); white-space:nowrap;}
+  @media (max-width:520px){ .spec .pole .pd{font-size:12px;} }
+
+  footer{text-align:center; color:var(--ink-mute); font-size:13px; padding:30px 20px 40px;}
+
+  .gallery{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:32px; scroll-margin-top:70px;}
+  .gallery .eb2{font-size:12px; letter-spacing:2px; color:var(--red); font-weight:800;}
+  .gallery h2{font-size:24px; font-weight:800; margin:4px 0 8px;}
+  .gallery .glead{color:var(--ink-soft); font-size:15px; margin-bottom:8px; line-height:1.6;}
+  .grp-lbl{font-size:13px; font-weight:800; letter-spacing:1px; color:var(--navy-700); margin:24px 0 12px;}
+  .gcards{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px;}
+  .gcard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:15px 16px; cursor:pointer; transition:border-color .15s, box-shadow .15s;}
+  .gcard:hover{border-color:var(--navy-700); box-shadow:0 6px 16px rgba(42,22,56,.08);}
+  .gcode{display:inline-block; font-size:12px; font-weight:800; letter-spacing:2px; color:#fff; background:var(--navy-900); padding:3px 9px; border-radius:6px;}
+  .gexp{float:right; font-size:11px; color:var(--ink-mute); font-weight:700; margin-top:4px;}
+  .gname{font-size:15.5px; font-weight:800; margin:9px 0 5px;}
+  .gdef{font-size:12.5px; color:var(--ink-soft); line-height:1.5; margin-bottom:10px;}
+  .gtags{display:flex; flex-wrap:wrap; gap:4px;}
+  .gtag{font-size:10.5px; color:var(--ink-soft); background:var(--page); border-radius:5px; padding:2px 7px;}
+  .gdetail{display:none; margin-top:13px; padding-top:13px; border-top:1px solid var(--line);}
+  .gcard.open .gdetail{display:block;}
+  .gmotto{font-size:13.5px; font-style:italic; color:var(--navy-700); margin-bottom:11px;}
+  .grow{font-size:12.5px; margin-bottom:7px; line-height:1.55; color:var(--ink);}
+  .grow .k{font-weight:800; color:var(--red); margin-right:5px;}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr; padding:26px;}
+    .hero h1{font-size:30px;}
+    header{padding:12px 16px;} .brand{font-size:18px;}
+    .test{padding:24px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><div class="mark">MBTI</div>정치 MBTI</div>
+</header>
+
+<div class="wrap">
+  <main class="main">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">POLITICAL TYPE INDICATOR</div>
+        <h1>나의 정치성향,<br>40문항으로 정밀 분석</h1>
+        <div class="cta">
+          <button class="p" type="button" onclick="startTest()">테스트 시작하기 →</button>
+          <button class="s" type="button" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">정치 MBTI 설명 보기 ↗</button>
+          <button class="s" type="button" onclick="document.getElementById('types').scrollIntoView({behavior:'smooth'})">16가지 유형 보기 ↗</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="date">
+          <div><div class="lbl">TODAY</div><div class="big" id="d-md">7월 24일</div></div>
+          <div class="yr" id="d-yr">2026년 금요일</div>
+        </div>
+        <div class="notice">
+          <div class="notice-t">잠깐, 알아두세요</div>
+          <div class="notice-b">전문적인 검사가 아닌 <b>재미로 보는 테스트</b>예요. 특정 정당·정치인과 무관하며, 어느 쪽에도 치우치지 않도록 문항을 균형 있게 설계했습니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="test" id="test">
+      <div id="s-start" class="center">
+        <div class="kick">POLITICAL MBTI</div>
+        <h2>나의 정치성향 유형은?</h2>
+        <div class="sub">40개의 문항에 7점 척도로 답하면, 네 축의 성향을 백분율로 분석해 드립니다. 옳고 그름이 아니라, 성향의 방향과 정도를 보는 테스트예요. 약 5분 소요.</div>
+        <button class="startbtn" onclick="startTest()">시작하기</button>
+      </div>
+
+      <div id="s-quiz" class="hide">
+        <div class="progwrap">
+          <div class="proginner">
+            <div class="progtop"><span>진행도</span><span id="prog">0 / 40</span></div>
+            <div class="pbar"><span id="pbar"></span></div>
+          </div>
+        </div>
+        <div id="qlist"></div>
+        <div class="submitwrap">
+          <button class="startbtn" id="submitbtn" onclick="finish()">결과 보기</button>
+          <div class="submit-note" id="submit-note">모든 문항에 답하면 결과를 볼 수 있어요.</div>
+        </div>
+      </div>
+
+      <div id="s-result" class="hide center">
+        <div id="capture" class="capture">
+          <div class="cap-brand">POLITICAL MBTI</div>
+          <div class="r-code" id="r-code"></div>
+          <div class="r-title" id="r-title"></div>
+          <div class="r-desc" id="r-desc"></div>
+          <div class="rdetail" id="r-detail"></div>
+          <div class="block-lbl">축별 성향</div>
+          <div class="axes" id="axes"></div>
+          <div class="block-lbl">좌우 성향 (경제·변화 가중 합산)</div>
+          <div class="lr" id="lr"></div>
+          <div class="cap-foot">정치 MBTI · 나의 정치성향 40문항 테스트</div>
+        </div>
+
+        <div class="qnote" id="quality-note"></div>
+        <div class="share-row">
+          <button class="startbtn" onclick="saveImage()">이미지로 저장</button>
+          <button class="btn2" onclick="copyLink()">링크 복사</button>
+          <button class="btn2" onclick="startTest()">다시 하기</button>
+        </div>
+        <div class="share-note" id="share-note"></div>
+        <div class="img-out" id="img-out" style="display:none;"></div>
+
+        <div class="disc">이 테스트는 재미를 위한 것으로, 실제 정치 성향은 사람마다 축이 섞여 있고 상황에 따라 달라집니다. 어느 쪽도 더 옳거나 낫다는 뜻이 아닙니다. 좌우 구분은 경제·변화 두 축을 가중 합산한 것으로, 관점에 따라 다르게 볼 수 있습니다.</div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="eb">ABOUT</div>
+      <h2>정치 MBTI란?</h2>
+      <p class="lead">정치 MBTI는 MBTI처럼 네 글자로 자신의 정치 성향을 나타내 보는 재미용 테스트입니다. 40개의 문항에 '매우 반대 ~ 매우 동의' 7점 척도로 답하면, 경제·변화·잣대·권위 네 가지 축에서 각각 어느 쪽으로 기우는지 백분율로 분석해 16가지 유형 중 하나를 알려줍니다.</p>
+      <p class="lead">각 축은 두 성향 사이의 스펙트럼이라, 결과는 '어느 쪽이 더 우세한지'와 '얼마나(%)'를 함께 보여줍니다. 정확히 반반이면 그 축은 '중도'로 표시돼요. 마지막의 좌우 게이지는 경제·변화 두 축을 합쳐 전반적인 좌우 위치를 나타냅니다. 성향의 옳고 그름을 가리는 게 아니라, 방향과 정도를 보는 도구로 봐 주세요.</p>
+
+      <h2 style="margin-top:34px;">정치 MBTI 축 설명</h2>
+      <p class="lead">MBTI의 네 글자를 정치 성향의 네 축에 대응시켰습니다. 2·3·4축은 MBTI 원래 의미를 거의 그대로 옮겼고, 1축만 방향성을 빌려온 비유적 매칭입니다.</p>
+      <div class="ax">
+        <div class="top"><div class="no">1</div><div class="ttl">경제 · 누가 이끄나</div><div class="pair">국가주도 ↔ 시장자율</div></div>
+        <div class="spell"><b>E</b> = Extraversion (에너지가 밖·집단으로) &nbsp;/&nbsp; <b>I</b> = Introversion (에너지가 안·개인으로)</div>
+        <div class="why">밖·집단으로 향하는 Extraversion을 "집단(국가)이 나서서 이끈다"는 국가주도에, 개인·내부로 향하는 Introversion을 "개인과 시장이 알아서 한다"는 시장자율에 연결했습니다.</div>
+        <div class="note">네 축 중 유일하게 방향성만 빌려온 비유적 매칭</div>
+        <div class="spec">
+          <div class="poles">
+            <div class="pole left"><div class="pt">국가주도 · E</div><div class="pd">정부가 나서서 이끌고<br>지원·재분배로 조정한다</div></div>
+            <div class="vs">↔</div>
+            <div class="pole right"><div class="pt">시장자율 · I</div><div class="pd">개인과 시장이 알아서<br>작은 정부에 맡긴다</div></div>
+          </div>
+          <div class="line"><span class="cap">국가가 더 많이</span><span class="dot dl"></span><div class="bar"></div><span class="dot dr"></span><span class="cap">시장이 더 많이</span></div>
+        </div>
+      </div>
+      <div class="ax">
+        <div class="top"><div class="no">2</div><div class="ttl">변화 · 전통과 개혁</div><div class="pair">안정·전통 ↔ 개혁·이상</div></div>
+        <div class="spell"><b>S</b> = Sensing (지금·검증된 사실) &nbsp;/&nbsp; <b>N</b> = iNtuition (미래·가능성·이상)</div>
+        <div class="why">검증된 현실을 신뢰하는 Sensing은 "오래된 전통을 지키자"는 안정지향에, 아직 오지 않은 가능성을 보는 iNtuition은 "판을 바꿔 더 나은 미래로"라는 개혁지향에 자연스럽게 대응됩니다.</div>
+        <div class="spec">
+          <div class="poles">
+            <div class="pole left"><div class="pt">안정·전통 · S</div><div class="pd">검증된 방식을 지키고<br>점진적으로 바꾼다</div></div>
+            <div class="vs">↔</div>
+            <div class="pole right"><div class="pt">개혁·이상 · N</div><div class="pd">과감히 바꿔서라도<br>더 나은 미래로 간다</div></div>
+          </div>
+          <div class="line"><span class="cap">지킬수록</span><span class="dot dl"></span><div class="bar"></div><span class="dot dr"></span><span class="cap">바꿀수록</span></div>
+        </div>
+      </div>
+      <div class="ax">
+        <div class="top"><div class="no">3</div><div class="ttl">잣대 · 판단의 기준</div><div class="pair">원칙 ↔ 공감</div></div>
+        <div class="spell"><b>T</b> = Thinking (논리·객관·원칙) &nbsp;/&nbsp; <b>F</b> = Feeling (사람·가치·공감)</div>
+        <div class="why">논리와 원칙으로 판단하는 Thinking은 "사정이 있어도 규칙은 규칙"인 원칙형에, 사람과 공감으로 판단하는 Feeling은 "약자와 사정을 먼저 배려"하는 공감형에 거의 1:1로 대응됩니다.</div>
+        <div class="spec">
+          <div class="poles">
+            <div class="pole left"><div class="pt">원칙 · T</div><div class="pd">논리·규칙·효율을<br>기준으로 판단한다</div></div>
+            <div class="vs">↔</div>
+            <div class="pole right"><div class="pt">공감 · F</div><div class="pd">사람·배려·형평을<br>기준으로 판단한다</div></div>
+          </div>
+          <div class="line"><span class="cap">원칙 중심</span><span class="dot dl"></span><div class="bar"></div><span class="dot dr"></span><span class="cap">공감 중심</span></div>
+        </div>
+      </div>
+      <div class="ax">
+        <div class="top"><div class="no">4</div><div class="ttl">권위 · 질서와 자유</div><div class="pair">질서 ↔ 자유</div></div>
+        <div class="spell"><b>J</b> = Judging (계획·질서·통제 선호) &nbsp;/&nbsp; <b>P</b> = Perceiving (개방·유연·자율 선호)</div>
+        <div class="why">정돈된 구조를 선호하는 Judging은 "기준과 질서가 분명한 나라"인 질서형에, 열린 상태를 선호하는 Perceiving은 "자유와 다양성이 넓은 나라"인 자유형에 대응됩니다.</div>
+        <div class="spec">
+          <div class="poles">
+            <div class="pole left"><div class="pt">질서 · J</div><div class="pd">분명한 기준과<br>강한 통합을 중시한다</div></div>
+            <div class="vs">↔</div>
+            <div class="pole right"><div class="pt">자유 · P</div><div class="pd">개인의 자유와<br>다양성을 중시한다</div></div>
+          </div>
+          <div class="line"><span class="cap">질서 중심</span><span class="dot dl"></span><div class="bar"></div><span class="dot dr"></span><span class="cap">자유 중심</span></div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:26px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="startbtn" type="button" onclick="startTest()">테스트 시작하기 →</button>
+        <button class="btn2" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">맨 위로 ↑</button>
+      </div>
+    </section>
+
+    <section class="gallery" id="types">
+      <div class="eb2">16 TYPES</div>
+      <h2>16가지 정치 유형</h2>
+      <p class="glead">카드를 누르면 모토·강점·유의점·대척 유형까지 볼 수 있어요. 어느 유형도 더 옳거나 낫다는 뜻은 아니에요.</p>
+      <div class="grp-lbl">국가주도 진영 · E</div>
+      <div class="gcards" id="gc-e"></div>
+      <div class="grp-lbl">시장자율 진영 · I</div>
+      <div class="gcards" id="gc-i"></div>
+      <div style="text-align:center; margin-top:28px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="startbtn" type="button" onclick="startTest()">테스트 시작하기 →</button>
+        <button class="btn2" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">맨 위로 ↑</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>© 2026 정치 MBTI · 재미로 보는 콘텐츠입니다<br>무단 복제·배포를 금지합니다.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  (function(){
+    var now=new Date(), days=["일","월","화","수","목","금","토"];
+    document.getElementById("d-md").textContent=(now.getMonth()+1)+"월 "+now.getDate()+"일";
+    document.getElementById("d-yr").textContent=now.getFullYear()+"년 "+days[now.getDay()]+"요일";
+  })();
+
+  // ▼▼▼ 구글시트 연동: 아래 따옴표 안에 앱스스크립트 웹앱 URL을 붙여넣으세요. 비워두면 전송 안 함. ▼▼▼
+  var SHEET_URL="https://script.google.com/macros/s/AKfycbz5D1hXcVNLhilpoUckvqagrMU5AjcnZ9iCvf2-edQVkFQ3a-WxtiA5_6H5-gRIdKfOkQ/exec";
+  function sendResult(payload){
+    if(!SHEET_URL) return;
+    try{
+      fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    }catch(e){}
+  }
+
+  var AX={
+    econ:{A:"E",B:"I",An:"국가주도",Bn:"시장자율",label:"경제"},
+    chng:{A:"S",B:"N",An:"안정·전통",Bn:"개혁·이상",label:"변화"},
+    judg:{A:"T",B:"F",An:"원칙",Bn:"공감",label:"잣대"},
+    auth:{A:"J",B:"P",An:"질서",Bn:"자유",label:"권위"}
+  };
+
+  var E=[
+    {t:"작은 가게들이 대형 마트에 밀려 문을 닫는다면, 시가 나서서 도와야 한다.",p:"E"},
+    {t:"적자가 난 기업은 정부 지원 없이 스스로 책임지는 게 맞다.",p:"I"},
+    {t:"잘 돌아가는 사회에서 더 중요한 건, 아무도 뒤처지지 않게 함께 챙기는 것이다.",p:"E"},
+    {t:"열심히 한 사람이 그만큼 더 가져가는 것이 공정하다.",p:"I"},
+    {t:"물이 고루 흐르려면, 누군가 수로를 관리해 줘야 한다.",p:"E"},
+    {t:"노후나 질병에 대한 대비는, 국가 제도보다 개인이 스스로 준비하는 게 맞다.",p:"I"},
+    {t:"큰 재난이 닥치면, 결국 믿을 곳은 정부의 조직적 대응이다.",p:"E"},
+    {t:"기업 활동에 대한 규제는 최소한으로 두는 게 좋다.",p:"I"},
+    {t:"지역 간 격차가 벌어지면, 국가가 예산을 써서 균형을 맞춰야 한다.",p:"E"},
+    {t:"사람들의 삶을 나아지게 하는 건 복지 혜택보다 좋은 일자리다.",p:"I"}
+  ];
+  var C=[
+    {t:"검증 안 된 새 방식이라도, 나는 새 쪽에 끌린다.",p:"N"},
+    {t:"오래 이어져 온 것에는 그럴 만한 이유가 있다.",p:"S"},
+    {t:"회사에서 관행을 뜯어고치자는 제안이 나오면, 일단 반갑다.",p:"N"},
+    {t:"큰 변화보다 지금의 좋은 점을 지키는 게 우선이다.",p:"S"},
+    {t:"길이 막히면, 없던 새 길을 뚫는 상상을 먼저 한다.",p:"N"},
+    {t:"새 제도가 나오면, 부작용부터 걱정된다.",p:"S"},
+    {t:"사회는 시간이 지나며 계속 바꿔 나가야 하는 대상이다.",p:"N"},
+    {t:"전통 명절이나 관습은 되도록 지켜 나가는 게 좋다.",p:"S"},
+    {t:"집은 자주 새로 짓기보다, 튼튼히 관리하며 오래 사는 것이다.",p:"S"},
+    {t:"실패하더라도 새로운 시도를 해 보는 편이 낫다.",p:"N"}
+  ];
+  var J=[
+    {t:"규칙을 어긴 사람에게 딱한 사정이 있어도, 규칙은 규칙이다.",p:"T"},
+    {t:"원칙보다 그 사람이 처한 상황을 먼저 헤아리는 편이다.",p:"F"},
+    {t:"좋은 정책인지 아닌지는, 결국 효율과 성과로 판단해야 한다.",p:"T"},
+    {t:"제도를 만들 때는 다수의 효율보다 약자의 처지를 우선 고려해야 한다.",p:"F"},
+    {t:"논쟁할 때 나는 감정보다 사실과 논리를 앞세운다.",p:"T"},
+    {t:"판사보다 상담사에 가까운 태도가 사회에 더 필요하다.",p:"F"},
+    {t:"딱한 사정이 있다면, 정해진 규정을 유연하게 적용해 줄 수 있어야 한다.",p:"F"},
+    {t:"공정한 규칙 앞에서는 예외를 두지 않는 게 낫다.",p:"T"},
+    {t:"저울은 감정에 흔들리지 않아야 제 역할을 한다.",p:"T"},
+    {t:"다수를 위한 결정이라도, 소수가 상처받는다면 다시 생각해야 한다.",p:"F"}
+  ];
+  var A=[
+    {t:"혼란스러운 시기에는 강한 리더가 질서를 잡아 주는 편이 낫다.",p:"J"},
+    {t:"권력이 한곳에 모이는 것은 늘 경계해야 한다.",p:"P"},
+    {t:"규칙이 분명하고 모두가 지키는 사회가 마음이 편하다.",p:"J"},
+    {t:"다소 무질서해도 다양한 목소리가 살아 있는 편이 낫다.",p:"P"},
+    {t:"신호등이 촘촘한 도로가, 각자 알아서 가는 도로보다 안전하다.",p:"J"},
+    {t:"위에서 정해 내려오는 방식보다, 각자 자율에 맡기는 게 좋다.",p:"P"},
+    {t:"개인의 자유도 공동체의 질서 안에 있어야 의미가 있다.",p:"J"},
+    {t:"내 삶의 방식은 누가 정해 주기보다 스스로 정하고 싶다.",p:"P"},
+    {t:"도시는 반듯한 계획도시보다, 골목이 제멋대로 얽힌 곳이 더 매력 있다.",p:"P"},
+    {t:"질서를 위해서라면 어느 정도의 통제는 감수할 수 있다.",p:"J"}
+  ];
+
+  var Q=[];
+  for(var i=0;i<10;i++){
+    Q.push({ax:"econ",p:E[i].p,t:E[i].t});
+    Q.push({ax:"chng",p:C[i].p,t:C[i].t});
+    Q.push({ax:"judg",p:J[i].p,t:J[i].t});
+    Q.push({ax:"auth",p:A[i].p,t:A[i].t});
+  }
+
+  var R={
+    ENFJ:{t:"복지국가 설계자",d:"강한 리더십으로 이상적인 복지·평등 사회를 조직적으로 실현하려는 유형입니다.",mo:"함께 만드는 사회, 이끌 사람이 필요하다.",st:["뚜렷한 비전으로 사람들을 한 방향으로 이끄는 힘","약자를 배려하는 따뜻한 목표 의식"],ca:["좋은 의도라도 위에서 아래로 밀어붙이기 쉬움","이상이 커서 현실적 비용을 가볍게 볼 수 있음"],op:"ISTP · 실리적 자유주의자"},
+    ENFP:{t:"연대의 이상가",d:"아래로부터의 연대와 다양성으로 더 따뜻한 사회를 꿈꾸는 유형입니다.",mo:"함께 꿈꾸면 세상은 바뀐다.",st:["사람과 다양성을 품는 넓은 공감력","더 나은 사회를 상상하는 이상"],ca:["이상이 앞서 구체적 실행이 흐려질 수 있음","감정에 치우쳐 냉정한 판단이 밀릴 수 있음"],op:"ISTJ · 원칙주의 실용 보수"},
+    ENTJ:{t:"국가 개혁 전략가",d:"효율과 전략으로 국가를 대대적으로 개혁하려는 추진형입니다.",mo:"제대로 바꾸려면 국가가 움직여야 한다.",st:["목표를 세우고 밀어붙이는 강한 실행력","전체를 조망하는 큰 그림 설계"],ca:["효율을 앞세우다 개인의 사정을 놓칠 수 있음","강한 추진이 독단으로 흐를 수 있음"],op:"ISFP · 온건한 개인주의자"},
+    ENTP:{t:"정책 실험가",d:"기존 틀에 얽매이지 않고 새로운 해법을 실험하려는 유형입니다.",mo:"안 되던 것도 새로 짜면 된다.",st:["틀을 깨는 창의적 문제 해결","상황에 맞춰 바꾸는 유연함"],ca:["실험이 잦아 일관성이 약할 수 있음","새것에 끌려 검증을 건너뛸 수 있음"],op:"ISFJ · 전통 수호 온건파"},
+    ESFJ:{t:"공동체 수호자",d:"전통과 공동체 안에서 서로 돌보는 안정된 사회를 지향하는 유형입니다.",mo:"우리가 서로를 지켜야 한다.",st:["공동체를 하나로 묶는 결속력","주변을 살피는 세심한 배려"],ca:["기존 질서를 지키려다 변화에 더딜 수 있음","화합을 중시해 갈등을 회피할 수 있음"],op:"INTP · 자유주의 사상가"},
+    ESFP:{t:"생활 밀착형 조력자",d:"거창한 이론보다 사람들의 실제 삶에 가까이 있으려는 유형입니다.",mo:"현장에 답이 있다.",st:["현장을 읽는 뛰어난 현실 감각","사람들과 잘 어울리는 친화력"],ca:["즉각 반응에 치우쳐 장기 방향이 약할 수 있음","분위기에 휩쓸리기 쉬움"],op:"INTJ · 전략적 설계자"},
+    ESTJ:{t:"국가 질서 관리자",d:"강한 국가와 분명한 질서로 사회를 안정적으로 운영하려는 유형입니다.",mo:"규율과 질서가 나라를 지킨다.",st:["체계를 세우고 운영하는 관리 능력","흔들림 없는 안정적 판단"],ca:["원칙·질서를 앞세워 유연성이 부족할 수 있음","변화보다 통제를 택하기 쉬움"],op:"INFP · 자유·인권 이상가"},
+    ESTP:{t:"실용 성과주의자",d:"이념보다 눈앞의 성과와 실행을 중시하는 유형입니다.",mo:"말보다 결과다.",st:["망설임 없는 빠른 실행력","현실을 냉정하게 보는 판단력"],ca:["성과에 집중하다 원칙·절차를 가볍게 볼 수 있음","당장의 결과에 치우칠 수 있음"],op:"INFJ · 도덕적 개혁가"},
+    INFJ:{t:"도덕적 개혁가",d:"자율을 존중하면서도 도덕적 이상을 향해 차분히 나아가려는 유형입니다.",mo:"옳은 방향으로, 차분하게.",st:["흔들리지 않는 확고한 가치관","본질을 꿰뚫는 깊은 통찰"],ca:["이상이 높아 현실과 타협이 어려울 수 있음","생각이 많아 결정이 늦을 수 있음"],op:"ESTP · 실용 성과주의자"},
+    INFP:{t:"자유·인권 이상가",d:"개인의 자유·인권·다양성을 무엇보다 앞세우는 유형입니다.",mo:"누구도 대신 정해줄 수 없다.",st:["약자와 소수에 대한 인권 감수성","다름을 받아들이는 열린 태도"],ca:["이상과 현실이 부딪힐 때 조정이 어려울 수 있음","갈등 앞에서 물러서기 쉬움"],op:"ESTJ · 국가 질서 관리자"},
+    INTJ:{t:"전략적 설계자",d:"시장의 자율 위에 효율적이고 전략적인 사회를 구상하는 유형입니다.",mo:"감정이 아니라 설계가 필요하다.",st:["멀리 내다보는 장기적 안목","빈틈을 메우는 논리적 설계력"],ca:["효율을 앞세워 감정을 후순위로 둘 수 있음","완벽을 좇다 시작이 늦을 수 있음"],op:"ESFP · 생활 밀착형 조력자"},
+    INTP:{t:"자유주의 사상가",d:"국가 개입을 최소화하고 개인의 자유를 이론적으로 옹호하는 유형입니다.",mo:"원칙은 일관되어야 한다.",st:["원칙을 지키는 논리적 일관성","휩쓸리지 않는 독립적 사고"],ca:["이론에 치우쳐 현실 적용이 약할 수 있음","분석에 머물러 실행이 늦을 수 있음"],op:"ESFJ · 공동체 수호자"},
+    ISFJ:{t:"전통 수호 온건파",d:"검증된 전통과 공동체를 조용히 지키려는 유형입니다.",mo:"지킬 것은 지켜야 한다.",st:["묵묵히 해내는 성실함","주변을 챙기는 꾸준한 배려"],ca:["변화가 필요한 순간에도 현상 유지에 머물 수 있음","자기 목소리를 잘 내지 않을 수 있음"],op:"ENTP · 정책 실험가"},
+    ISFP:{t:"온건한 개인주의자",d:"강요 없이 각자의 방식을 존중하는 유형입니다.",mo:"각자 사는 대로 두면 된다.",st:["서로의 다름을 인정하는 관용","강요하지 않는 조용한 존중"],ca:["나서야 할 때 물러설 수 있음","무관심으로 비칠 수 있음"],op:"ENTJ · 국가 개혁 전략가"},
+    ISTJ:{t:"원칙주의 실용 보수",d:"원칙·질서·검증된 방식을 신뢰하는 실용적 보수 유형입니다.",mo:"검증된 것이 안전하다.",st:["맡은 일을 지키는 책임감","검증된 방식을 따르는 안정적 판단"],ca:["예외적 상황에 유연하지 못할 수 있음","새 시도에 소극적일 수 있음"],op:"ENFP · 연대의 이상가"},
+    ISTP:{t:"실리적 자유주의자",d:"최소한의 개입과 실리를 추구하는 냉정한 실용가 유형입니다.",mo:"간섭 없이, 실리대로.",st:["감정에 흔들리지 않는 냉철한 판단","군더더기 없는 실용성"],ca:["실리를 앞세워 공동체 가치를 가볍게 볼 수 있음","무심하게 비칠 수 있음"],op:"ENFJ · 복지국가 설계자"}
+  };
+
+  var answers;
+  var SIZES=[30,26,22,20,22,26,30];
+
+  function startTest(){
+    answers=new Array(40).fill(null);
+    renderQ();
+    updateProg();
+    document.getElementById("s-start").classList.add("hide");
+    document.getElementById("s-result").classList.add("hide");
+    document.getElementById("s-quiz").classList.remove("hide");
+    document.getElementById("test").scrollIntoView({behavior:"smooth"});
+  }
+  function renderQ(){
+    var box=document.getElementById("qlist"); box.innerHTML="";
+    Q.forEach(function(q,i){
+      var item=document.createElement("div");
+      item.className="qitem"; item.id="q"+i;
+      var dots="";
+      for(var v=1;v<=7;v++){
+        var s=SIZES[v-1];
+        dots+='<div class="dot" data-i="'+i+'" data-v="'+v+'" style="width:'+s+'px;height:'+s+'px" onclick="pick('+i+','+v+')"></div>';
+      }
+      item.innerHTML='<div class="qn"><b>Q'+(i+1)+'.</b>'+q.t+'</div>'+
+        '<div class="ends"><span>매우 반대</span><span>매우 동의</span></div>'+
+        '<div class="dots">'+dots+'</div>';
+      box.appendChild(item);
+    });
+  }
+  function pick(i,v){
+    answers[i]=v;
+    var item=document.getElementById("q"+i);
+    item.classList.remove("miss");
+    var dots=item.querySelectorAll(".dot");
+    dots.forEach(function(d){ d.classList.toggle("sel", parseInt(d.getAttribute("data-v"))===v); });
+    updateProg();
+  }
+  function updateProg(){
+    var n=answers.filter(function(x){return x!=null;}).length;
+    document.getElementById("prog").textContent=n+" / 40";
+    document.getElementById("pbar").style.width=(n/40*100)+"%";
+  }
+  function finish(){
+    var firstMiss=-1;
+    for(var i=0;i<40;i++){ if(answers[i]==null){ firstMiss=i; break; } }
+    if(firstMiss>=0){
+      var el=document.getElementById("q"+firstMiss);
+      el.classList.add("miss");
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+      document.getElementById("submit-note").textContent="아직 답하지 않은 문항이 있어요. ("+answers.filter(function(x){return x==null;}).length+"개 남음)";
+      return;
+    }
+    var sum={econ:0,chng:0,judg:0,auth:0};
+    Q.forEach(function(q,i){
+      var val=answers[i]-4;
+      var m=AX[q.ax];
+      sum[q.ax]+=(q.p===m.A?val:-val);
+    });
+    var order=["econ","chng","judg","auth"];
+    var codeR="", axHtml="";
+    var pctA={};
+    order.forEach(function(k){
+      var m=AX[k], sc=sum[k];
+      var pa=Math.round((sc+30)/60*100); pctA[k]=pa;
+      var pb=100-pa;
+      var mid=(pa===50);
+      var win=(pa>=50?m.A:m.B);
+      codeR+=win;
+      var lc, rc, fillClass, tag;
+      if(mid){ lc="neu"; rc="neu"; fillClass="fill neutral"; tag=" · 중도"; }
+      else { lc=(pa>50?"on":"off"); rc=(pb>50?"on":"off"); fillClass="fill"; tag=""; }
+      axHtml+='<div class="axis"><div class="lab"><span class="'+lc+'">'+m.An+" "+pa+'%</span><span class="'+rc+'">'+m.Bn+" "+pb+'%'+tag+'</span></div><div class="track"><i class="'+fillClass+'" style="width:'+pa+'%"></i></div></div>';
+    });
+    document.getElementById("axes").innerHTML=axHtml;
+
+    var r=R[codeR];
+    document.getElementById("r-code").textContent=codeR;
+    document.getElementById("r-title").textContent=r.t;
+    document.getElementById("r-desc").textContent=r.d;
+    document.getElementById("r-detail").innerHTML=
+      '<div class="rmotto">"'+r.mo+'"</div>'+
+      '<div class="rblock"><div class="rk">강점</div><ul><li>'+r.st[0]+'</li><li>'+r.st[1]+'</li></ul></div>'+
+      '<div class="rblock"><div class="rk">유의점</div><ul><li>'+r.ca[0]+'</li><li>'+r.ca[1]+'</li></ul></div>'+
+      '<div class="rblock"><div class="rk">대척 유형</div><div class="ropp">'+r.op+'</div></div>';
+
+    var lr=sum.econ*2 + (-sum.chng)*1;
+    var leftPct=Math.round((lr+90)/180*100);
+    var markerPos=100-leftPct;
+    var band = leftPct>=70?"강한 좌 (진보)": leftPct>=55?"좌 (진보 성향)": leftPct>45?"중도": leftPct>30?"우 (보수 성향)":"강한 우 (보수)";
+    document.getElementById("lr").innerHTML=
+      '<div class="lrlab"><span class="l">← 좌 (진보)</span><span class="r">우 (보수) →</span></div>'+
+      '<div class="lrtrack"><div class="mark" style="left:'+markerPos+'%"></div></div>'+
+      '<div class="lrval">'+band+'</div>';
+
+    var neutralCount=answers.filter(function(x){return x===4;}).length;
+    var lowQ=neutralCount>5;
+    var qn=document.getElementById("quality-note");
+    if(lowQ){ qn.style.display="block"; qn.textContent="⚠ 중립(4점) 응답이 "+neutralCount+"개로 많아 결과의 신뢰도가 낮을 수 있어요. 참고용으로만 봐주세요."; }
+    else { qn.style.display="none"; }
+
+    sendResult({type:codeR, econ:pctA.econ, chng:pctA.chng, judg:pctA.judg, auth:pctA.auth, lr:lr, leftPct:leftPct, neutral:neutralCount, lowQuality:lowQ?"저품질":"정상"});
+
+    document.getElementById("s-quiz").classList.add("hide");
+    document.getElementById("s-result").classList.remove("hide");
+    document.getElementById("test").scrollIntoView({behavior:"smooth"});
+  }
+
+  function shareNote(msg){
+    var el=document.getElementById("share-note");
+    el.textContent=msg;
+    clearTimeout(shareNote._t);
+    shareNote._t=setTimeout(function(){ el.textContent=""; }, 2500);
+  }
+  function saveImage(){
+    if(typeof html2canvas==="undefined"){ shareNote("이미지 기능을 불러오지 못했어요. 인터넷 연결이 필요해요."); return; }
+    shareNote("이미지를 만드는 중…");
+    var node=document.getElementById("capture");
+    html2canvas(node,{backgroundColor:"#ffffff",scale:2,useCORS:true}).then(function(canvas){
+      var url=canvas.toDataURL("image/png");
+      var code=document.getElementById("r-code").textContent;
+      var out=document.getElementById("img-out");
+      out.innerHTML='<div class="io-note">아래 이미지를 저장하세요. (컴퓨터: 오른쪽 클릭 → 이미지 저장 / 휴대폰: 이미지를 길게 누르기)</div>'+
+        '<img class="io-img" alt="정치 MBTI 결과 이미지" src="'+url+'">'+
+        '<a class="io-dl" href="'+url+'" download="정치MBTI_'+code+'.png">이미지 파일로 내려받기 ↓</a>';
+      out.style.display="block";
+      out.scrollIntoView({behavior:"smooth",block:"nearest"});
+      shareNote("이미지가 아래에 만들어졌어요!");
+    }).catch(function(){ shareNote("이미지 저장에 실패했어요. 다시 시도해 주세요."); });
+  }
+  function copyLink(){
+    var code=document.getElementById("r-code").textContent;
+    var name=document.getElementById("r-title").textContent;
+    var url=location.href.split("#")[0];
+    var text="내 정치 MBTI 결과: "+code+" "+name+"\n테스트 해보기 → "+url;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ shareNote("결과와 링크가 복사됐어요!"); })
+        .catch(function(){ window.prompt("아래 내용을 복사하세요", text); });
+    } else {
+      window.prompt("아래 내용을 복사하세요", text);
+    }
+  }
+</script>
+<script>
+(function(){
+  var TY=[
+    ["ENFJ","복지국가 설계자","강한 리더십으로 이상적 복지·평등 사회를 조직적으로 실현","함께 만드는 사회, 이끌 사람이 필요하다.","비전 제시력, 사람을 모으는 리더십","좋은 의도가 과할 때 위에서 아래로 몰아붙이기 쉬움","ISTP 실리적 자유주의자","복지·리더십·이상","국가주도·개혁·공감·질서","e"],
+    ["ENFP","연대의 이상가","아래로부터의 연대와 다양성으로 더 따뜻한 사회를 꿈꿈","함께 꿈꾸면 세상은 바뀐다.","공감 능력, 다양성을 품는 개방성","이상이 앞서 현실적 실행이 흐려질 수 있음","ISTJ 원칙주의 실용 보수","연대·다양성·이상","국가주도·개혁·공감·자유","e"],
+    ["ENTJ","국가 개혁 전략가","효율과 전략으로 국가를 대대적으로 개혁하는 추진형","제대로 바꾸려면 국가가 움직여야 한다.","목표 설정과 실행력, 큰 그림 설계","효율을 앞세우다 개인의 사정을 놓칠 수 있음","ISFP 온건한 개인주의자","개혁·효율·추진력","국가주도·개혁·원칙·질서","e"],
+    ["ENTP","정책 실험가","기존 틀에 얽매이지 않고 새로운 해법을 실험","안 되던 것도 새로 짜면 된다.","창의적 문제 해결, 유연한 사고","실험이 많아 일관성·지속성이 약해질 수 있음","ISFJ 전통 수호 온건파","혁신·유연·실험","국가주도·개혁·원칙·자유","e"],
+    ["ESFJ","공동체 수호자","전통과 공동체 안에서 서로 돌보는 안정된 사회를 지향","우리가 서로를 지켜야 한다.","공동체 결속력, 세심한 배려","기존 질서를 지키려다 필요한 변화에 더딜 수 있음","INTP 자유주의 사상가","공동체·안정·배려","국가주도·전통·공감·질서","e"],
+    ["ESFP","생활 밀착형 조력자","거창한 이론보다 사람들의 실제 삶에 가까이","현장에 답이 있다.","현실 감각, 사람들과의 친화력","장기 방향보다 즉각 반응에 치우칠 수 있음","INTJ 전략적 설계자","현장·생활·공감","국가주도·전통·공감·자유","e"],
+    ["ESTJ","국가 질서 관리자","강한 국가와 분명한 질서로 사회를 안정적으로 운영","규율과 질서가 나라를 지킨다.","조직 운영력, 안정적인 관리","원칙과 질서를 앞세우다 유연성이 부족할 수 있음","INFP 자유·인권 이상가","질서·안정·관리","국가주도·전통·원칙·질서","e"],
+    ["ESTP","실용 성과주의자","이념보다 눈앞의 성과와 실행을 중시","말보다 결과다.","빠른 실행력, 현실적 판단","성과에 집중하다 원칙·절차를 가볍게 볼 수 있음","INFJ 도덕적 개혁가","실용·성과·실행","국가주도·전통·원칙·자유","e"],
+    ["INFJ","도덕적 개혁가","자율을 존중하면서도 도덕적 이상을 향해 나아감","옳은 방향으로, 차분하게.","확고한 가치관, 깊이 있는 통찰","이상이 높아 현실과 타협이 어려울 수 있음","ESTP 실용 성과주의자","신념·도덕·개혁","시장자율·개혁·공감·질서","i"],
+    ["INFP","자유·인권 이상가","개인의 자유와 인권, 다양성을 무엇보다 앞세움","누구도 대신 정해줄 수 없다.","인권 감수성, 열린 태도","이상과 원칙이 부딪힐 때 현실 조정이 어려울 수 있음","ESTJ 국가 질서 관리자","자유·인권·다양성","시장자율·개혁·공감·자유","i"],
+    ["INTJ","전략적 설계자","시장의 자율을 바탕으로 효율적·전략적 사회를 구상","감정이 아니라 설계가 필요하다.","장기적 안목, 논리적 설계력","효율을 중시하다 사람의 감정을 후순위로 둘 수 있음","ESFP 생활 밀착형 조력자","전략·효율·설계","시장자율·개혁·원칙·질서","i"],
+    ["INTP","자유주의 사상가","국가 개입을 최소화하고 개인의 자유를 이론적으로 옹호","원칙은 일관되어야 한다.","논리적 일관성, 독립적 사고","이론에 치우쳐 현실 적용이 약해질 수 있음","ESFJ 공동체 수호자","자유주의·논리·사상","시장자율·개혁·원칙·자유","i"],
+    ["ISFJ","전통 수호 온건파","검증된 전통과 공동체를 조용히 지킴","지킬 것은 지켜야 한다.","성실함, 꾸준한 배려","변화가 필요한 순간에도 현상 유지에 머물 수 있음","ENTP 정책 실험가","전통·안정·성실","시장자율·전통·공감·질서","i"],
+    ["ISFP","온건한 개인주의자","강요 없이 각자의 방식을 존중","각자 사는 대로 두면 된다.","관용, 조용한 존중","갈등을 피하다 목소리를 내야 할 때 물러설 수 있음","ENTJ 국가 개혁 전략가","개인·관용·자유","시장자율·전통·공감·자유","i"],
+    ["ISTJ","원칙주의 실용 보수","원칙·질서·검증된 방식을 신뢰","검증된 것이 안전하다.","책임감, 안정적인 판단","원칙을 고수하다 예외적 상황에 유연하지 못할 수 있음","ENFP 연대의 이상가","원칙·안정·책임","시장자율·전통·원칙·질서","i"],
+    ["ISTP","실리적 자유주의자","최소한의 개입과 실리를 추구","간섭 없이, 실리대로.","냉철한 판단, 군더더기 없는 실용성","실리를 앞세우다 공동체적 가치를 가볍게 볼 수 있음","ENFJ 복지국가 설계자","실리·자율·냉정","시장자율·전통·원칙·자유","i"]
+  ];
+  function esc(s){return s.replace(/</g,"&lt;");}
+  function card(x){
+    var tags=x[8].split("·").map(function(t){return '<span class="gtag">'+t+'</span>';}).join("");
+    var kw=x[7].split("·").map(function(k){return "#"+k;}).join(" ");
+    return '<div class="gcard" onclick="this.classList.toggle(&quot;open&quot;)">'+
+      '<span class="gcode">'+x[0]+'</span><span class="gexp">자세히 ▾</span>'+
+      '<div class="gname">'+esc(x[1])+'</div>'+
+      '<div class="gdef">'+esc(x[2])+'</div>'+
+      '<div class="gtags">'+tags+'</div>'+
+      '<div class="gdetail">'+
+        '<div class="gmotto">"'+esc(x[3])+'"</div>'+
+        '<div class="grow"><span class="k">강점</span>'+esc(x[4])+'</div>'+
+        '<div class="grow"><span class="k">유의점</span>'+esc(x[5])+'</div>'+
+        '<div class="grow"><span class="k">대척점</span>'+esc(x[6])+'</div>'+
+        '<div class="grow"><span class="k">키워드</span>'+esc(kw)+'</div>'+
+      '</div>'+
+    '</div>';
+  }
+  document.getElementById("gc-e").innerHTML=TY.filter(function(x){return x[9]==="e";}).map(card).join("");
+  document.getElementById("gc-i").innerHTML=TY.filter(function(x){return x[9]==="i";}).map(card).join("");
+})();
+</script>
+</body>
+</html>
